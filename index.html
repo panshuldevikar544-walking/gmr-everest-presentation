@@ -207,6 +207,25 @@ p.body{padding:0 4px}
 #rail a{height:4px;border-radius:4px;background:var(--sf);box-shadow:inset 1px 1px 2px var(--lo),inset -1px -1px 2px var(--hi)}
 #rail a.on{background:var(--gold);box-shadow:0 0 8px rgba(227,192,126,.5)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font:400 10.5px "Space Mono";letter-spacing:.08em;color:var(--mut)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;box-shadow:0 0 8px currentColor}
+
+.quizl .qq{font:300 clamp(22px,2.3vw,34px)/1.3 Fraunces,serif;font-variation-settings:"SOFT" 100,"opsz" 72;margin:0 0 24px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;list-style:none;margin:0;padding:0}
+.opts li{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:18px;background:var(--sf);box-shadow:7px 7px 16px var(--lo),-6px -6px 14px var(--hi);font:400 clamp(15px,1.3vw,19px)/1.4 "Work Sans";transition:opacity .6s,box-shadow .6s,color .6s}
+.opts i{font:700 13px "Space Mono";font-style:normal;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 6px var(--hi);transition:all .6s}
+.slide:has(.ans.in) .opts li:not(.ok){opacity:.32;box-shadow:none}
+.slide:has(.ans.in) .opts li.ok{color:var(--ice);box-shadow:inset 6px 6px 14px var(--lo),inset -5px -5px 12px var(--hi),0 0 0 1px rgba(111,214,166,.6)}
+.slide:has(.ans.in) .opts li.ok i{background:var(--ice);color:#10160f;box-shadow:0 0 16px rgba(111,214,166,.6)}
+.ans{margin:22px 0 0;font:400 clamp(16px,1.4vw,20px) Fraunces,serif;font-style:italic;color:var(--gold)}.ans b{font:700 16px "Space Mono";color:var(--ice);font-style:normal}
+.thx .f{transition-delay:3.4s}.thx .c{transition-delay:calc(3.4s + var(--i)*55ms)}.thx .qn.f{transition-delay:4.6s}
+@property --r{syntax:'<length>';inherits:true;initial-value:200vmax}
+#irisW{position:fixed;inset:0;z-index:6;pointer-events:none;--r:200vmax}
+#irisW .m{position:absolute;inset:0;background:#0d0a08;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
+#irisW .ring{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(227,192,126,.85);box-shadow:0 0 26px rgba(227,192,126,.5),inset 0 0 26px rgba(227,192,126,.3);opacity:0}
+#irisW.open{animation:irO 2.6s .2s cubic-bezier(.7,0,.2,1) both}#irisW.open .ring{animation:rgO 2.6s .2s both}
+@keyframes irO{from{--r:0px}to{--r:200vmax}}@keyframes rgO{0%{opacity:1}70%{opacity:.7}100%{opacity:0}}
+#irisW.close{animation:irC 2.8s cubic-bezier(.6,0,.2,1) both}#irisW.close .ring{animation:rgC 2.8s both}
+@keyframes irC{from{--r:200vmax}to{--r:min(60vmin,560px)}}@keyframes rgC{from{opacity:0}to{opacity:.9}}
+@media (max-width:820px){.opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -214,6 +233,7 @@ p.body{padding:0 4px}
 <div id="lb"></div>
 <div id="stamp"><div class="num"></div><div class="nm"></div></div>
 <div id="prog"></div>
+<div id="irisW"><div class="m"></div><div class="ring"></div></div>
 
 <!-- I -->
 <section class="slide" data-t="The hook" data-n="3" data-k="hero">
@@ -466,6 +486,65 @@ p.body{padding:0 4px}
  </div>
 </section>
 
+<section class="slide" data-t="Quiz 1 of 5" data-n="2" data-k="ledger">
+ <div class="ledger quizl">
+  <div class="eb"></div>
+  <h2>Quick <em>quiz</em></h2>
+  <p class="qq">What does GMR stand for?</p>
+  <ol class="opts"><li><i>A</i><span>Giant Magnetic Resonance</span></li><li class="ok"><i>B</i><span>Giant Magnetoresistance</span></li><li><i>C</i><span>General Magnetic Reading</span></li><li><i>D</i><span>Great Metal Resistance</span></li></ol>
+  <p class="ans f" data-s="1">Answer: <b>B</b> · GMR = Giant Magnetoresistance.</p>
+ </div>
+</section>
+
+<section class="slide" data-t="Quiz 2 of 5" data-n="2" data-k="ledger">
+ <div class="ledger quizl">
+  <div class="eb"></div>
+  <h2>Quick <em>quiz</em></h2>
+  <p class="qq">When the two magnetic layers are parallel, the resistance is…</p>
+  <ol class="opts"><li><i>A</i><span>High</span></li><li><i>B</i><span>Zero</span></li><li><i>C</i><span>Infinite</span></li><li class="ok"><i>D</i><span>Low</span></li></ol>
+  <p class="ans f" data-s="1">Answer: <b>D</b> · Parallel: matching-spin electrons slip through, so resistance is low.</p>
+ </div>
+</section>
+
+<section class="slide" data-t="Quiz 3 of 5" data-n="2" data-k="ledger">
+ <div class="ledger quizl">
+  <div class="eb"></div>
+  <h2>Quick <em>quiz</em></h2>
+  <p class="qq">Which part of a hard disk drive works on the GMR effect?</p>
+  <ol class="opts"><li class="ok"><i>A</i><span>Reading head</span></li><li><i>B</i><span>Writing head</span></li><li><i>C</i><span>Platter</span></li><li><i>D</i><span>Spindle</span></li></ol>
+  <p class="ans f" data-s="1">Answer: <b>A</b> · The reading head uses GMR to read the stored 0s and 1s.</p>
+ </div>
+</section>
+
+<section class="slide" data-t="Quiz 4 of 5" data-n="2" data-k="ledger">
+ <div class="ledger quizl">
+  <div class="eb"></div>
+  <h2>Quick <em>quiz</em></h2>
+  <p class="qq">In the GMR formula (<i>R</i><sub>AP</sub> − <i>R</i><sub>P</sub>) / <i>R</i><sub>P</sub>, what is <i>R</i><sub>AP</sub>?</p>
+  <ol class="opts"><li><i>A</i><span>Resistance in parallel condition</span></li><li><i>B</i><span>Resistance with no field</span></li><li class="ok"><i>C</i><span>Resistance in antiparallel condition</span></li><li><i>D</i><span>Resistance of the writing head</span></li></ol>
+  <p class="ans f" data-s="1">Answer: <b>C</b> · <i>R</i><sub>AP</sub> is the resistance in the antiparallel condition.</p>
+ </div>
+</section>
+
+<section class="slide" data-t="Quiz 5 of 5" data-n="2" data-k="ledger">
+ <div class="ledger quizl">
+  <div class="eb"></div>
+  <h2>Quick <em>quiz</em></h2>
+  <p class="qq">The writing head of an HDD works like a tiny…</p>
+  <ol class="opts"><li><i>A</i><span>Battery</span></li><li><i>B</i><span>Capacitor</span></li><li><i>C</i><span>GMR sensor</span></li><li class="ok"><i>D</i><span>Electromagnet</span></li></ol>
+  <p class="ans f" data-s="1">Answer: <b>D</b> · Current through it makes a magnetic field that stores data.</p>
+ </div>
+</section>
+
+<section class="slide" data-t="Thank you" data-n="1" data-k="hero">
+ <div class="hero mid thx">
+  <div class="eb f" data-s="0"><b>✦</b></div>
+  <h1 class="f" data-s="0"><span class="sp">Thank you</span></h1>
+  <p class="q f" data-s="0">Giant Magnetoresistance · the read-write head of a hard disk</p>
+  <p class="ghost f qn" data-s="0" style="margin-top:28px;font-size:12px;color:var(--gold)">Questions?</p>
+ </div>
+</section>
+
 <div id="tr">
  <button class="ib" id="ovb" aria-label="All stages" title="All stages (G)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
  <button class="ib" id="fsb" aria-label="Fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -495,14 +574,14 @@ p.body{padding:0 4px}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII'];
+const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
 const slides=$$('.slide'),NS=slides.length;
 const nOf=i=>+slides[i].dataset.n;
 const kind=i=>slides[i].dataset.k||'card';
 /* letter split for hero titles */
 $$('.sp').forEach(el=>{let i=0;const words=el.textContent.split(' ');el.innerHTML=words.map(w=>'<span class="w">'+[...w].map(ch=>'<span class="c" style="--i:'+(i++)+'">'+ch+'</span>').join('')+'</span>').join(' ');});
 /* eyebrows */
-slides.forEach((s,i)=>{const e=s.querySelector('.card .eb,.ledger>.eb');if(e)e.innerHTML='Stage '+RN[i]+' · <b>'+s.dataset.t+'</b>'+(i>=11?' · Part 2':' · Part 1');});
+slides.forEach((s,i)=>{const e=s.querySelector('.card .eb,.ledger>.eb');if(e)e.innerHTML='Stage '+RN[i]+' · <b>'+s.dataset.t+'</b>'+(s.dataset.t.startsWith('Quiz')||s.dataset.t==='Thank you'?'':i>=11?' · Part 2':' · Part 1');});
 /* rail + overview */
 const rail=$('#rail'),ovg=$('#ov .g');
 slides.forEach((s,i)=>{const a=document.createElement('a');a.title=RN[i]+' · '+s.dataset.t;a.onclick=e=>{e.stopPropagation();go(i,0)};rail.appendChild(a);
@@ -608,7 +687,13 @@ const KEY=[
  {p:hpos(6,-4.2,2.7),t:add(RP,V(0,.4,0)),cx:.63,g:'eve'},
  {p:V(0,62,54),t:V(0,0,4),cx:.5,g:'night'},
  {p:V(-42,26,58),t:V(0,0,0),cx:.5,g:'night'},
- {p:V(46,8,46),t:V(0,2,0),cx:.5,g:'dawn'}];
+ {p:V(46,8,46),t:V(0,2,0),cx:.5,g:'dawn'},
+ {p:V(-52,20,30),t:V(0,0,0),cx:.5,g:'eve'},
+ {p:V(-30,28,-50),t:V(0,0,0),cx:.5,g:'eve'},
+ {p:V(30,24,-52),t:V(0,0,0),cx:.5,g:'night'},
+ {p:V(55,18,10),t:V(0,0,0),cx:.5,g:'night'},
+ {p:V(40,30,50),t:V(0,0,0),cx:.5,g:'night'},
+ {p:V(0,30,125),t:V(0,46,0),cx:.5,g:'night'}];
 
 /* labels */
 const slabY=[[2.2,3.4],[3.85,4.45],[4.9,6.1]];
@@ -903,13 +988,14 @@ function go(i,s,o){
  const el=slides[i];$$('.f',el).forEach(e=>e.classList.remove('in'));
  el.classList.remove('out');void el.offsetWidth;el.classList.add('on');
  const k=keyFor(i,s),dist=len(sub(k.p,C.p))+len(sub(k.t,C.t))*.5;
- const dur=o&&o.dur?o.dur:cl(1.5+dist/70,1.6,3.2);
- flyTo(k,dur,o&&o.lift!=null?o.lift:Math.min(dist*.12,14));if(o&&o.easeOut)fl.easeOut=true;
+ const isThx=slides[i].dataset.t==='Thank you';const dur=o&&o.dur?o.dur:isThx?5.6:cl(1.5+dist/70,1.6,3.2);irisClose(isThx);
+ flyTo(k,dur,o&&o.lift!=null?o.lift:isThx?0:Math.min(dist*.12,14));if(o&&o.easeOut)fl.easeOut=true;
  setGrade(KEY[i].g,dur*1.05);
  clearTimeout(fragT);fragT=setTimeout(frags,kind(i)==='hero'?350:780);
  applyTargets();stampShow();ui();
  history.replaceState(null,'','#s'+(i+1));
 }
+let irT=0;function irisClose(on){const I=$('#irisW');clearTimeout(irT);I.classList.remove('close');if(on){document.body.classList.add('film');irT=setTimeout(()=>{I.classList.remove('open');I.classList.add('close')},5000)}else if(!auto)document.body.classList.remove('film')}
 function setStep(s){step=cl(s,0,nOf(cur)-1);frags();applyTargets();flyTo(keyFor(cur,step),1.3,0);ui();}
 function next(){if(step<nOf(cur)-1)setStep(step+1);else if(cur<NS-1)go(cur+1,0);else stopAuto();}
 function prevS(){if(step>0)setStep(step-1);else if(cur>0)go(cur-1,nOf(cur-1)-1);}
@@ -943,7 +1029,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')ov(false)});
 
 /* ---------- intro ---------- */
 let begun=false;
-function begin(){if(begun)return;begun=true;$('#intro').classList.add('gone');
+function begin(){if(begun)return;begun=true;$('#intro').classList.add('gone');$('#irisW').classList.add('open');
  C.p=V(-30,175,120);C.t=V(0,0,0);basis();
  go(0,0,{force:true,dur:5.2,lift:0,easeOut:true});
  setTimeout(()=>{if(cur===0&&step===0)setStep(1)},2600);setTimeout(()=>{if(cur===0&&step===1)setStep(2)},4300);}
