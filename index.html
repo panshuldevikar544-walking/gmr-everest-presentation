@@ -80,7 +80,7 @@ p.body b{font-weight:600;color:var(--ink)}
 .slide.on .hero{animation:hIn 1s .2s both}
 @keyframes hIn{from{opacity:0}to{opacity:1}}
 /* ledger */
-.ledger{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,93vw);max-height:88vh;overflow:auto;scrollbar-width:none;
+.ledger{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(1180px,93vw);max-height:88vh;overflow:auto;scrollbar-width:none;
  background:linear-gradient(180deg,rgba(28,20,14,.72),rgba(16,11,8,.66));-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);
  border:1px solid rgba(239,233,221,.08);border-radius:20px;padding:clamp(24px,3.2vw,48px)}
 .ledger::-webkit-scrollbar{display:none}
@@ -92,7 +92,8 @@ p.body b{font-weight:600;color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(18px,2.4vw,40px)}
 .tiles.c4{grid-template-columns:repeat(4,1fr)}
 .tile{border-top:1px solid var(--line);padding:18px 2px 22px}
-.tile .n{font:500 10.5px "Space Mono";letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.tile .n+.d{margin-top:8px}.tile .n.ic{color:var(--ice)}.tile .n.em{color:var(--ember)}
+.tile .n{line-height:1.6;font:500 10.5px "Space Mono";letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
 .tile .t{font:400 clamp(22px,2vw,30px)/1.15 Fraunces;margin:10px 0 8px}
 .tile .d{font:300 14.5px/1.6 "Work Sans";color:rgba(239,233,221,.8)}
 .tile .val{font:400 clamp(21px,1.85vw,28px)/1.18 Fraunces;margin-top:10px}
@@ -273,6 +274,23 @@ p.body{padding:0 4px}
   </div>
   <p class="note f" data-s="3">Same way: electrons slip through. Opposite ways: electrons keep bouncing back.</p>
   <div class="foot">Part 1</div>
+ </div>
+</section>
+
+<!-- V-b -->
+<section class="slide" data-t="Why the resistance changes" data-n="6" data-k="ledger">
+ <div class="ledger">
+  <div class="eb"></div>
+  <h2>Why? Spin-dependent <em>scattering</em></h2>
+  <p class="body f" data-s="0" style="margin:-8px 0 18px;max-width:80ch">Small correction first: the non-magnetic layer has no direction. The "parallel" and "opposite" are the directions of the <b>two magnetic layers</b> on either side of it.</p>
+  <div class="tiles c4">
+   <div class="tile f" data-s="1"><div class="n">01 · Electrons have spin</div><div class="d">Every electron acts like a tiny magnet pointing either up or down.</div></div>
+   <div class="tile f" data-s="2"><div class="n">02 · A magnetic layer is picky</div><div class="d">Electrons whose spin matches the layer's direction pass through easily. Electrons with the opposite spin get scattered (bumped around) a lot.</div></div>
+   <div class="tile f" data-s="3"><div class="n ic">03 · Parallel layers mean low resistance</div><div class="d">Both layers point the same way, so the matching-spin electrons slip through both layers with almost no scattering. They act like a "short circuit" that carries most of the current.</div></div>
+   <div class="tile f" data-s="4"><div class="n em">04 · Opposite layers mean high resistance</div><div class="d">Every electron matches one layer but clashes with the other. Up-spin electrons get scattered in one layer and down-spin electrons in the other, so no group gets a free path.</div></div>
+   <div class="tile w2 f" data-s="5"><div class="n">Simple analogy</div><div class="d" style="font:400 clamp(16px,1.3vw,19px)/1.5 Fraunces,serif;font-style:italic;color:var(--gold)">Two gates that let only "matching" people pass. If both gates have the same rule, half the crowd walks straight through. If the rules are opposite, everyone gets stopped at one gate or the other.</div></div>
+   <div class="tile w2 f" data-s="5"><div class="n">One-line exam answer</div><div class="d" style="color:var(--ink)">In GMR, resistance depends on spin-dependent scattering. With parallel magnetization, one spin type passes with little scattering, so resistance is low. With antiparallel magnetization, both spin types are scattered strongly, so resistance is high.</div></div>
+  </div>
  </div>
 </section>
 
@@ -472,14 +490,14 @@ p.body{padding:0 4px}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'];
+const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII'];
 const slides=$$('.slide'),NS=slides.length;
 const nOf=i=>+slides[i].dataset.n;
 const kind=i=>slides[i].dataset.k||'card';
 /* letter split for hero titles */
 $$('.sp').forEach(el=>{let i=0;const words=el.textContent.split(' ');el.innerHTML=words.map(w=>'<span class="w">'+[...w].map(ch=>'<span class="c" style="--i:'+(i++)+'">'+ch+'</span>').join('')+'</span>').join(' ');});
 /* eyebrows */
-slides.forEach((s,i)=>{const e=s.querySelector('.card .eb,.ledger>.eb');if(e)e.innerHTML='Stage '+RN[i]+' · <b>'+s.dataset.t+'</b>'+(i>=10?' · Part 2':' · Part 1');});
+slides.forEach((s,i)=>{const e=s.querySelector('.card .eb,.ledger>.eb');if(e)e.innerHTML='Stage '+RN[i]+' · <b>'+s.dataset.t+'</b>'+(i>=11?' · Part 2':' · Part 1');});
 /* rail + overview */
 const rail=$('#rail'),ovg=$('#ov .g');
 slides.forEach((s,i)=>{const a=document.createElement('a');a.title=RN[i]+' · '+s.dataset.t;a.onclick=e=>{e.stopPropagation();go(i,0)};rail.appendChild(a);
@@ -555,6 +573,7 @@ const KEY=[
  {p:V(-8,7,34),t:V(-20,4.2,14),cx:.63,g:'day'},
  {p:V(-29,14.5,30),t:V(-20,4,14),cx:.63,g:'day'},
  {p:V(-13,12.5,41),t:V(-13,4,14),cx:.63,g:'day'},
+ {p:V(-13,17,54),t:V(-13,3.5,14),cx:.5,g:'day'},
  {p:V(-1,7.5,35),t:V(-13,4.4,14),cx:.63,g:'day'},
  {p:V(3,7,58),t:V(0,5.4,30),cx:.63,g:'aft'},
  {p:V(42,20,24),t:V(14,0,-8),cx:.63,g:'aft'},
@@ -606,14 +625,15 @@ function targets(i,s){
  case 4:T.sa=1;T.al=0;T.sb=s>=2?1:0;T.ea=s>=1?1:0;T.eb=s>=2?1:0;if(s>=1)on.al_p=1;if(s>=2)on.al_ap=1;
   hud=s>=3?{F:'—',A:'P · AP',R:'LOW · HIGH',B:'—'}:s==2?{F:'—',A:'AP',R:'HIGH',B:'—'}:s==1?{F:'—',A:'P',R:'LOW',B:'—'}:hud;break;
  case 5:T.sa=1;T.sb=1;T.al=0;T.ea=1;T.eb=1;on.al_p=on.al_ap=1;hud={F:'—',A:'P · AP',R:'LOW · HIGH',B:'—'};break;
- case 6:T.gr=1;T.prog=1;if(s>=1){T.mk=1;on.g_hi=1;on.g_r=on.g_h=1}if(s>=2){T.mkosc=1;on.g_lo=on.g_lo2=1}if(s==0){on.g_r=on.g_h=1}
+ case 6:T.sa=1;T.sb=1;T.al=0;T.ea=1;T.eb=1;on.al_p=on.al_ap=1;hud={F:'—',A:'P · AP',R:'LOW · HIGH',B:'—'};break;
+ case 7:T.gr=1;T.prog=1;if(s>=1){T.mk=1;on.g_hi=1;on.g_r=on.g_h=1}if(s>=2){T.mkosc=1;on.g_lo=on.g_lo2=1}if(s==0){on.g_r=on.g_h=1}
   hud=s==1?{F:'OFF',A:'AP',R:'HIGH',B:'—'}:s>=2?'graph':hud;break;
- case 7:T.trk=.6;if(s>=1)on.d_hdd=1;if(s>=2){glyph='nums';T.cell=1.8}if(s>=3)on.d_head=1;hud=s>=2?{F:'—',A:'—',R:'—',B:'0 · 1'}:hud;break;
- case 8:T.rd=1;T.trk=.7;if(s>=1)on.p_h=1;hud='read';break;
- case 9:T.trk=.5;if(s>=1){on.b_disk=1;T.cell=1.5}if(s>=2){on.b_w=1;T.wr=.5}if(s>=3){on.b_r=1;T.rd=.6}break;
- case 11:T.trk=1;if(s>=1){on.h_trk=1;glyph='ns'}if(s>=2){on.h_w=1;T.wr=.5}if(s>=3){on.h_r=1;on.h_mv=1;T.rd=.6}break;
- case 12:T.trk=1;on.w_h=1;if(s>=1)T.wr=1;if(s>=4)glyph='wr';hud=s>=1?'write':hud;break;
- case 13:T.trk=1;on.r_h=1;T.rd=1;hud=s>=1?'read':hud;break;
+ case 8:T.trk=.6;if(s>=1)on.d_hdd=1;if(s>=2){glyph='nums';T.cell=1.8}if(s>=3)on.d_head=1;hud=s>=2?{F:'—',A:'—',R:'—',B:'0 · 1'}:hud;break;
+ case 9:T.rd=1;T.trk=.7;if(s>=1)on.p_h=1;hud='read';break;
+ case 10:T.trk=.5;if(s>=1){on.b_disk=1;T.cell=1.5}if(s>=2){on.b_w=1;T.wr=.5}if(s>=3){on.b_r=1;T.rd=.6}break;
+ case 12:T.trk=1;if(s>=1){on.h_trk=1;glyph='ns'}if(s>=2){on.h_w=1;T.wr=.5}if(s>=3){on.h_r=1;on.h_mv=1;T.rd=.6}break;
+ case 13:T.trk=1;on.w_h=1;if(s>=1)T.wr=1;if(s>=4)glyph='wr';hud=s>=1?'write':hud;break;
+ case 14:T.trk=1;on.r_h=1;T.rd=1;hud=s>=1?'read':hud;break;
  }
  return{T,on,hud};
 }
@@ -793,11 +813,11 @@ function frame(now){
  const K=RING[KH],da=6.2832/K.n;
  const idx=p=>{let a=Math.atan2(p.z,p.x)-phi;a=((a%6.2832)+6.2832)%6.2832;return Math.floor(a/da)};
  const wi=idx(WP);
- if(S.wr>.5&&cur===12&&step>=1){if(wi!==lastWi){if(step>=2&&rnd()<.5)curDir=-curDir;lastWi=wi;}K.m[wi]=curDir;}
- else if(cur!==12)curDir=1;
+ if(S.wr>.5&&cur===13&&step>=1){if(wi!==lastWi){if(step>=2&&rnd()<.5)curDir=-curDir;lastWi=wi;}K.m[wi]=curDir;}
+ else if(cur!==13)curDir=1;
  const ri_=idx(RP);readM=K.m[ri_];
  sensAl+=((readM>0?0:1)-sensAl)*(1-Math.exp(-dt*9));
- hT+=dt;if(hT>.033){hT=0;wHist.push(S.wr>.5&&cur===12&&step>=1?curDir:0);wHist.shift();rHist.push(S.rd>.3?(readM>0?1:.3):0);rHist.shift();}
+ hT+=dt;if(hT>.033){hT=0;wHist.push(S.wr>.5&&cur===13&&step>=1?curDir:0);wHist.shift();rHist.push(S.rd>.3?(readM>0?1:.3):0);rHist.shift();}
  // draw
  g.setTransform(DPR,0,0,DPR,0,0);
  const hy=drawSky();
@@ -823,7 +843,7 @@ function hudFrame(){
  if(h==='read'){const p=readM>0;h={F:'—',A:p?'P':'AP',R:p?'LOW':'HIGH',B:p?'1':'0'};}
  else if(h==='write'){const K=RING[KH],n=K.n;let a=Math.atan2(WP.z,WP.x)-phi;a=((a%6.2832)+6.2832)%6.2832;const i=Math.floor(a/(6.2832/n));const t=K.m[(i+1)%n]!==K.m[(i+2)%n];h={F:curDir>0?'→':'←',A:'—',R:'—',B:t?'1':'0'};}
  else if(h==='graph'){const big=Math.abs(graphH)>.3;h={F:Math.abs(graphH)<.08?'OFF':graphH>0?'→':'←',A:big?'P':'AP',R:big?'LOW':'HIGH',B:'—'};}
- setH('P',cur>=10?'2':'1');setH('F',h.F);setH('A',h.A,h.A==='AP');setH('R',h.R,h.R==='HIGH');setH('B',h.B,h.B==='0');setH('S',RN[cur]);
+ setH('P',cur>=11?'2':'1');setH('F',h.F);setH('A',h.A,h.A==='AP');setH('R',h.R,h.R==='HIGH');setH('B',h.B,h.B==='0');setH('S',RN[cur]);
 }
 function sparks(){
  const c=slides[cur].querySelector('canvas.spark');if(!c)return;const w=c.clientWidth,hh=c.clientHeight;if(!w)return;
