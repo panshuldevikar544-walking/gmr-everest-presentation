@@ -4,3 +4,5 @@ A cinematic web presentation on **Applications of nanotechnology in electronics:
 
 - Open `index.html` in a browser, or visit the Vercel deployment.
 - Navigate with scroll, click, arrow keys or swipe. `F` fullscreen, `G` all stages, `P` or the **Experience** button plays it automatically.
+
+Live: https://gmr-everest-presentation.vercel.app
